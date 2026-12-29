@@ -1,0 +1,5 @@
+.logo img{height:40px;width:auto;max-width:none;display:block}@media(max-width:600px){.logo img{height:28px}}.sh-title{margin-bottom:0}
+main{position:relative;overflow:hidden}
+.page-stroke{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:20;opacity:.8}
+.page-stroke{mix-blend-mode:normal;opacity:.6}
+@media(max-width:600px){.page-stroke path{stroke-width:10}}
