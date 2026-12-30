@@ -8,12 +8,12 @@ export default function PageStroke({ color = "#c24f20", width = 22 }) {
     let len = 0;
     const draw = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
-      const t = still ? 1 : Math.min(1, 0.06 + (max > 0 ? scrollY / max : 1) * 0.94);
+      const t = still ? 1 : Math.min(1, Math.max(0, max > 0 ? scrollY / max : 0));
       p.style.strokeDashoffset = len * (1 - t);
     };
     const build = () => {
       const w = host.clientWidth, h = host.offsetHeight, step = innerHeight * 0.8;
-      let d = `M ${w + 40} 90`, x = w + 40, y = 90, i = 0;
+      let d = `M ${w * 0.92} 0`, x = w * 0.92, y = 0, i = 0;
       while (y < h - 100) {
         const nx = i % 2 ? w * 0.92 : w * 0.08, ny = Math.min(y + step, h - 100);
         d += ` C ${x} ${y + step * 0.65}, ${nx} ${ny - step * 0.65}, ${nx} ${ny}`;

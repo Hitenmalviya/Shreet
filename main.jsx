@@ -1,12 +1,59 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import ShreetHero from "./ShreetHero.jsx";
+import { GalleryHeading } from "@designcodeio/threeui";
+import "@designcodeio/threeui/style.css";
 import logo from "./logo.png";
 import "./template.css";
 import "./site.css";
 import PageStroke from "./PageStroke.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import shreetLoading from "./assets/shreet-loading.png";
+gsap.registerPlugin(ScrollTrigger);
+
+function LoadingPage() {
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    let settled = false;
+
+    const finishLoading = () => {
+      if (settled) return;
+      settled = true;
+      document.documentElement.classList.remove("is-loading");
+      setReady(true);
+    };
+
+    document.documentElement.classList.add("is-loading");
+
+    Promise.all([
+      document.fonts?.ready ?? Promise.resolve(),
+      new Promise((resolve) => {
+        if (document.readyState === "complete") resolve();
+        else window.addEventListener("load", resolve, { once: true });
+      }),
+    ]).then(() => requestAnimationFrame(() => requestAnimationFrame(finishLoading)));
+
+    return () => document.documentElement.classList.remove("is-loading");
+  }, []);
+
+  return (
+    <div className={`loading-page${ready ? " is-ready" : ""}`} aria-label="Loading SHREET Studios">
+      <div className="loading-page__mark">
+        <img src={shreetLoading} alt="" />
+      </div>
+      <p className="loading-page__word" aria-label="CREATIVE STUDIO">
+        {"CREATIVE STUDIO".split("").map((letter, index) => (
+          <span key={`${letter}-${index}`} style={{ "--letter-index": index }}>
+            {letter === " " ? "\u00a0" : letter}
+          </span>
+        ))}
+      </p>
+      <div className="loading-page__progress" aria-hidden="true"><span /></div>
+    </div>
+  );
+}
+
 const services = [
   ["Website development", "Fast, responsive websites built around your business goals."],
   ["UI/UX design", "Clear interfaces that are easy and pleasant to use."],
@@ -31,6 +78,7 @@ function Page() {
     return () => { mm.revert(); removeEventListener("scroll", onScroll); };
   }, []);
   return (<>
+    <LoadingPage />
     <header className="site-header">
       <a href="#top" className="logo"><img src={logo} alt="SHREET STUDIOS" /></a>
       <nav className="nav"><a href="#studio">Studio</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
@@ -38,7 +86,31 @@ function Page() {
     </header>
     <main id="top">
       <PageStroke />
-      <ShreetHero logo={null} image="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/d1d195f0-17d7-4654-a1fc-c9e3192705c4_1600w.webp" />
+      <section className="shader-hero" aria-label="SHREET Studios introduction">
+        <div className="shader-frame">
+          <GalleryHeading
+            variant="rising-diagonal"
+            mode="light"
+            font="serif"
+            weight="400"
+            headlineSize={1.15}
+            hue={0}
+            saturation={1.00}
+            brightness={1.00}
+          />
+        </div>
+        <div className="shader-hero__meta">
+          <p>Independent creative studio</p>
+          <p>Brand · Digital · Growth</p>
+        </div>
+        <div className="shader-hero__copy">
+          <p>We turn clear ideas into memorable identities and digital experiences that move businesses forward.</p>
+          <div className="shader-hero__actions">
+            <a href="#contact">Start a project ↗</a>
+            <a href="#studio">Discover the studio</a>
+          </div>
+        </div>
+      </section>
       <section className="intro paper" id="studio">
         <div className="container grid12">
           <div className="intro-meta eyebrow"><span>01 / Studio</span><span>© 2026</span></div>

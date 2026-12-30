@@ -1,0 +1,33 @@
+{
+  "name": "shreet",
+  "version": "1.0.0",
+  "description": "A creative digital agency landing page for SHREET Studios. The site presents the studio, its services, and a contact section in a responsive, motion-rich design.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hitenmalviya/Shreet.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Hitenmalviya/Shreet/issues"
+  },
+  "homepage": "https://github.com/Hitenmalviya/Shreet#readme",
+  "dependencies": {
+    "@designcodeio/threeui": "^1.2.0",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  }
+}
